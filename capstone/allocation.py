@@ -25,7 +25,7 @@ RESERVE_MIN = 0.03               # Project 2 reserve floor
 SINGLE_STOCK_CAP = 0.05          # proposed: no single company above 5% of the fund
 LIQUID_MIN = 0.90                # 90% sellable within five trading days
 PARTICIPATION = 0.10             # sell at most 10% of a day's volume
-LOSS_LIMIT = -0.15               # proposed calendar-year loss limit, pending CIO sign-off
+LOSS_LIMIT = -0.08               # proposed calendar-year loss limit (designed to trip in a 2008-style crisis)
 BENCHMARK = {"LQD": 0.40, "VT": 0.60}  # 40% investment-grade bonds / 60% global equity
 
 

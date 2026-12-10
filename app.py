@@ -5,7 +5,7 @@ from capstone import ai_guidance, allocation, cross_check, handoff, valuation
 
 st.set_page_config(page_title="PLTR x Meridian: integrated system", layout="wide")
 st.title("Integrated Financial Analysis System: PLTR valuation into the Meridian allocation")
-st.caption("AI use: built with Claude Code and ChatGPT/Codex assisting code and documents; the AI "
+st.caption("AI use: built with Claude (Anthropic) assisting code, tests and documents; the AI "
            "extraction below uses Purdue GenAI Studio. The analysis and the decision are Pierce "
            "Appleton's. Education, not investment advice.")
 
@@ -19,7 +19,7 @@ cap = sb.number_input("Single-stock cap (%)", 0.0, 100.0, allocation.SINGLE_STOC
 loss_limit = sb.number_input("Calendar-year loss limit (%)", -100.0, 0.0, allocation.LOSS_LIMIT * 100) / 100
 cost = sb.number_input("Annual cost allowance (%)", 0.0, 5.0, 0.0, 0.05) / 100
 sb.caption("Defaults: Project 1 reference price (Oct 5, 2026 close) and the Project 2 mandate. "
-           "The 5% cap and -15% loss limit are proposed, pending CIO sign-off.")
+           "The 5% cap and -8% calendar-year loss limit are my proposals for committee approval.")
 
 opts = dict(objective=objective, reserve_min=reserve_min, cap=cap, loss_limit=loss_limit, cost=cost)
 

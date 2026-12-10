@@ -34,7 +34,7 @@ def report(dcf, hand, alloc, contra, contract, title):
     names = alloc["names"]
     found = alloc["found"]
     out = [f"# {title}", "",
-           "AI use: built with Claude Code (Anthropic) and ChatGPT/Codex (OpenAI) assisting code and "
+           "AI use: built with Claude (Anthropic) assisting code, tests and "
            "documents; the in-app AI component uses Purdue GenAI Studio. The analysis and the decision "
            "are Pierce Appleton's. Education, not investment advice.", "",
            f"Run date {date.today()}. DCF valuation date {dcf['valuation_date']}. "

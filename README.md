@@ -1,6 +1,6 @@
 # FIN 439 Capstone: Integrated Financial Analysis System
 
-**AI use:** Claude Code (Anthropic) and ChatGPT/Codex (OpenAI) assisted with code, debugging, tests and documents; the in-app AI component uses Purdue GenAI Studio. Full record: [docs/validation-and-ai-use.md](docs/validation-and-ai-use.md). **The analysis and the decision are mine (Pierce Appleton).**
+**AI use:** Claude (Anthropic) assisted with code, debugging, tests and documents; the in-app AI component uses Purdue GenAI Studio. Full record: [docs/validation-and-ai-use.md](docs/validation-and-ai-use.md). **The analysis and the decision are mine (Pierce Appleton).**
 
 **Education, not investment advice.**
 
@@ -131,7 +131,7 @@ Then open http://localhost:8501. The tests should print `OK` (15 tests) and `run
 
 - The hand-off assumes PLTR's price converges to DCF value over 5 years. The horizon is a judgment and can be changed in the app.
 - ETF and PLTR return and risk estimates are historical (59 monthly returns), not forecasts.
-- The 5% single-stock cap and -15% calendar-year loss limit are my proposals, pending CIO sign-off.
+- The 5% single-stock cap and -8% calendar-year loss limit are my proposals for committee approval. The loss limit is tested on only 4 full calendar years (2022 to 2025); a 2008-style crisis year would likely breach it, which is what it is designed to catch.
 - ETF liquidity is assumed (very deep daily markets); PLTR liquidity is tested.
 - Beta in the Project 1 WACC has no saved provider source (carried over from Project 1).
 - Prices come from one provider; a second-source check is pending.

@@ -1,0 +1,22 @@
+{
+  "price": 60.0,
+  "dcf_per_share": {
+    "low": 16.65721459415056,
+    "base": 30.118265605026373,
+    "high": 65.91042308103475
+  },
+  "action": "do_not_initiate",
+  "implied_returns": {
+    "low": -0.2260904139756954,
+    "base": -0.12876414188380514,
+    "high": 0.018968057029495222
+  },
+  "weights": {
+    "BIL": 0.6,
+    "IEF": 0.0,
+    "LQD": 0.0,
+    "VT": 0.4,
+    "PLTR": 0.0
+  },
+  "contradiction": true
+}

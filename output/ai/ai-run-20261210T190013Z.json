@@ -1,0 +1,30 @@
+{
+  "timestamp_utc": "2026-12-10T19:00:13.054773+00:00",
+  "route": "api",
+  "model": "gpt-oss:120b",
+  "prompt_sha256": "621ac56220bf86b411ffb34e99bd9cfdd5b58c3feeeac91f99b9721933a0fdbc",
+  "reply": "{\n  \"government_q2_2026\": 990032,\n  \"government_q2_2025\": 552983,\n  \"government_h1_2026\": 1848442,\n  \"government_h1_2025\": 1039946,\n  \"commercial_q2_2026\": 945432,\n  \"commercial_q2_2025\": 450714,\n  \"commercial_h1_2026\": 1719605,\n  \"commercial_h1_2025\": 847606\n}",
+  "accepted": true,
+  "checks": [
+    {
+      "check": "All 8 fields present as whole numbers",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "Every number appears verbatim in the 10-Q text",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "Six-month 2026 matches Project 1 reconciled data",
+      "passed": true,
+      "detail": "government 1,848.442M, commercial 1,719.605M"
+    },
+    {
+      "check": "Six-month >= three-month for each segment",
+      "passed": true,
+      "detail": "ok"
+    }
+  ]
+}

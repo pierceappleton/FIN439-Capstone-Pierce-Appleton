@@ -14,7 +14,7 @@ Everything else held fixed: yes
 Written by Pierce Appleton, no AI used
 Date and time: 12/9/2026 7:33 PM ET
 
-## Result and diagnosis (written after the run, December 10, 2026)
+## Result and diagnosis (written after the run, December 10, 2026 2:24PM ET)
 
 Run: `python run_system.py --pltr-price 60` on my laptop with AI closed. Output: `output/changed-input-pltr-price-60.00.md`.
 

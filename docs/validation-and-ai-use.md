@@ -135,7 +135,7 @@ Model identifiers are those the interfaces showed. GenAI Studio's model IDs come
 
 **Claude output I changed or rejected**
 
-- **AI-use wording.** Claude's first drafts named "Claude Code and ChatGPT/Codex." This was incorrectly pulled from my project 2 README. I did not use ChatGPT or Codex on the capstone, so I had every file changed to Claude only.
+- **AI-use wording.** Claude's first drafts named "Claude Code and ChatGPT/Codex." This was incorrectly pulled from my project 2 README. I did not use ChatGPT or Codex on the capstone, so I had every file changed to Claude only. Two Project 1 inputs (risk-free rate and equity risk premium) were checked with ChatGPT in October 2026 during Project 1; that note is preserved in the reused data file. All capstone work used Claude only.
 - **Loss limit.** Claude proposed -15%. I set -8%, with my reasoning about avoiding losses during a 2008-style crises.
 - **README.** I had the first README rewritten so it describes the capstone rather than the Project 2 Meridian tool.
 - **Review process.** Claude pushed a first build before I had reviewed it. I had it removed and required every file to go through with my approval.

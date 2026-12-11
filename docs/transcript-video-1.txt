@@ -1,0 +1,51 @@
+FIN 439 Capstone Video 1: AI Use and How the System Evolved | Pierce Appleton
+YouTube (Unlisted): https://youtu.be/gLEZWRhLNPE
+Duration: 5:56
+Source: YouTube auto-generated captions, corrected for names, tickers, finance terms and numbers. Filler words ("uh", "um") removed. Wording otherwise unchanged.
+
+0:02 Hello, my name is Pierce Appleton and this is my Video 1 for the FIN 439 capstone project.
+0:12 So, two things before I get started. I used Claude Opus 5.5 from Anthropic to
+0:19 help with the code and debugging as well as testing and drafting some documents,
+0:28 and the AI feature inside the app is Purdue GenAI Studio. The analysis and
+0:37 decision were all my own, and this is education, not investment advice.
+0:43 So my capstone project connects two earlier projects from this course:
+0:48 Project 1, which was a DCF valuation of Palantir, and Project 2, which was an allocation tool for the Meridian
+0:55 Foundation, a fictional $100 million endowment fund. The capstone takes the
+1:02 value range from Project 1 and turns it into an expected return for Palantir and feeds that into
+1:10 Project 2's optimizer. So here is how I built it.
+1:18 First, I used Claude to read the capstone's instructions, rubric and my Project 1 and 2 feedback to
+1:27 understand where I can improve my project, or my current projects that I was building off of. Then I picked the
+1:34 integration idea, which was the DCF return feeding into the allocation,
+1:42 before any code existed. This first commit is my locked prediction, with the AI closed, committed to GitHub.
+1:52 The first commit in my repository. Claude then wrote the integration code, the tests and the app, drawing from my earlier
+1:59 projects. Early on, Claude was pushing stuff before I had reviewed it.
+2:07 So I had those items removed, and from then on each commit was reviewed by myself before it was committed. So there was a human in the loop during review.
+2:19 You can see each of those commits here. Now, the AI inside the app is the Purdue GenAI Studio I mentioned earlier.
+2:32 Palantir's 10-Q has a segment table.
+2:36 When the filing is converted to text, that table becomes a list of numbers with no labels. So regular code cannot
+2:45 reliably tell which number is government or commercial revenue for which period.
+2:51 So the app sends that text to Purdue GenAI Studio and asks the model to sort it out. I don't necessarily trust the
+2:59 answer on its own. My code checks four things first: that all eight numbers are there; every number appears in the
+3:08 filing, so there are no hallucinations;
+3:12 the six-month 2026 numbers match my Project 1 data; and the six-month revenue is at least
+3:21 three-month revenue. Nothing is used unless all four pass.
+3:27 I ran it with two different models, gpt-oss:120b and Gemma 4.
+3:38 Both returned the exact same correct numbers. Then I did challenge it. I asked AI to calculate the growth rates
+3:45 from those numbers. It set up the formulas correctly but got two of the five wrong. It said
+3:54 79.05% instead of 79.03% for government quarterly growth, and
+4:01 102.87% instead of 102.88%
+4:08 for commercial six-month growth.
+4:12 And because of that, my system lets the AI read the numbers, but the code
+4:20 does all the math behind the scenes, so we don't run into any rounding errors or any errors like that. A few
+4:28 times, I changed or rejected what Claude gave me. Claude's first drafts
+4:34 said I used ChatGPT and Codex; that was pulling from an earlier project. I
+4:41 did not use Codex on the capstone, though. I only used Claude Opus 5.5.
+4:48 So I changed every file to Claude only.
+4:51 Initially it was proposed that we'd have a negative 15% calendar-year loss limit, which I thought was way too low of a loss limit,
+5:01 and I would want the loss limit to be a little earlier, at negative 8%, instead.
+5:07 And I had the README rewritten, so it describes the capstone, not just my Project 2 regurgitated.
+5:14 And what AI ended up doing well: both GenAI Studio models read a
+5:22 very messy, unlabeled table in a very easy, perfect way, and Claude built all the code and was able to test it very
+5:30 quickly. Where the AI did prove weak: GenAI Studio was weak on arithmetic, and Claude was acting
+5:39 before I had reviewed its work and was just pushing code. So I had to stop that and reverse its commits. So everything I
+5:47 described is in this validation and AI-use record within the repo. Thank you very much for watching. Cheers.

@@ -1,0 +1,81 @@
+FIN 439 Capstone Video 2: System Walkthrough | Pierce Appleton
+YouTube (Unlisted): https://youtu.be/tWSxu9r1KzQ
+Duration: 9:41
+Source: YouTube auto-generated captions, corrected for names, tickers, finance terms and numbers. Filler words ("uh", "um") removed. Wording otherwise unchanged.
+
+0:02 Hello, my name is Pierce Appleton and this is Video 2 for my capstone project. This is the technical
+0:09 overview. Again, I used Claude Opus 5.5 from Anthropic to help with the
+0:17 code, debugging, tests and drafting some documents. And the AI feature in this
+0:24 app uses Purdue's own GenAI Studio. The analysis and decisions are both mine.
+0:30 This is education and not investment advice. Okay.
+0:38 So this system has three parts:
+0:43 the corporate component, the hand-off and the investment component.
+0:49 Then there is an AI component and two cross-component tests on top of that.
+0:57 So first, the corporate component. valuation.py
+1:05 runs my Project 1 DCF engine live, and the engine files,
+1:14 p1_model.py and p1_dcf.py, are both pulled from the Project
+1:22 1 repository. The only change is the import line. It reads my Project 1
+1:29 assumptions and my reconciled 10-K and 10-Q data, and it values the low, base and
+1:37 high cases. The results match Project 1 to the cent. That would be $16.66,
+1:44 $30.12 and $65.91 per diluted share.
+1:53 One thing to point out: the share price does not enter the cash flow forecast.
+2:00 Price only sets the action under my Project 1 rule. It is
+2:07 initiate below 80% of that base value of $30.12, and do not initiate above 120% of the base case.
+2:19 Secondly, the hand-off.
+2:25 This is the material input that crosses between the two components. The DCF
+2:32 gives a value per share. The optimizer needs an expected yearly return.
+2:39 So I assume the price moves towards my value over five years,
+2:46 and the formula is value divided by price,
+2:50 to the 1/5 power, minus one. At $189.40,
+2:58 the base case comes out to negative 30.8%
+3:05 a year. So that was the original Palantir price I worked off in Project 1.
+3:11 And then third, the investment component. This is allocation.py.
+3:18 It uses my Project 2 engine, also copied with only some path changes.
+3:25 It estimates returns, volatility and correlations from five years of monthly prices,
+3:38 and it searches every mix in 5% steps for the lowest-risk mix that still meets the mandate.
+3:50 What is new is Palantir is now a fifth option in this portfolio, and
+3:57 its return comes from the hand-off, not from its past returns.
+4:04 I also fixed several things from my Project 2 feedback. There's now a 5% single-stock cap. There's a real liquidity test for Palantir based on
+4:13 its trading volume. There is a worst-calendar-year check against a negative
+4:20 8% limit, and the 40/60 benchmark is shown.
+4:28 So here's the baseline output.
+4:32 The mix is 60% BIL and 40% VT,
+4:39 with 0% Palantir. It earns 6.61%
+4:45 against a 6.5% target and passes all seven mandate checks. The worst calendar
+4:53 year was negative 6.3% in 2022.
+4:58 The benchmark fails three checks.
+5:03 Next, the cross-component tests.
+5:08 This first one is a contradiction test. If the optimizer uses Palantir's past returns, about
+5:17 65.5% a year, it puts 5% in Palantir. If it uses my DCF return, it puts 0%.
+5:26 The allocation depends on which component you choose to trust. I trust the DCF because the past returns came
+5:34 from a price run-up, not from an increase in cash flows. The second is a shared-
+5:42 input check. Both components have to use the same security, the same currency,
+5:49 the same diluted share basis, and prices that line up at $189.40.
+5:57 All four checks pass.
+6:01 Now the AI component. ai_guidance.py builds the prompt,
+6:10 calls GenAI Studio and parses the reply. The important function is the guard.
+6:22 It checks that all eight numbers are present,
+6:26 that every number appears word for word in the filing, that the six-month
+6:33 2026 numbers match my Project 1 data, and that the six-month revenue is at least three-month revenue.
+6:43 If any check fails, nothing is used.
+6:47 Growth rates are calculated in the code, in the growth function, and not done by the AI.
+6:55 Now, my highest-risk test, the Locked Changed-Input Record.
+7:04 Before any code existed, I predicted what would happen if Palantir dropped from $189.40
+7:12 to $60. I committed that prediction first and then ran this program with AI closed.
+7:24 All five predictions held. The DCF did not change. The base-case return improved from negative 30.8%
+7:32 to negative 12.9% but stayed negative. Palantir stayed at 0% weight. The other holdings did not
+7:41 change, and the do-not-initiate decision still held.
+7:46 What I did not predict was the magnitude of the move. It was about 18 percentage points, and the high case actually turned
+7:55 positive. The shared-input check also flagged the $60 price because it is
+8:03 67.9% below the last real price.
+8:09 That is expected, since this $60 is purely hypothetical, and it shows that this check works.
+8:18 So one failure mode I found: the two components disagree on when to buy. My Project 1 rule says that Palantir is
+8:27 worth buying below $24.09,
+8:34 but the optimizer only adds it when its expected return is above about 35%,
+8:45 which means a price below about $7.
+8:50 A stock can pass the valuation test and still never reach the portfolio. There's also a window problem from
+8:58 Project 2: using the last 36 months instead of five years moves the mix
+9:05 from 60/40 to 85/15, a 25-percentage-point shift in
+9:11 the portfolio. Finally, testing: there are 15 tests
+9:20 covering known answers, the integration and the AI guard. I cloned the repo onto my laptop,
+9:28 followed the README, and all 15 tests passed. That is it for the technical overview. Thank you very much for watching.

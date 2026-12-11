@@ -1,0 +1,50 @@
+FIN 439 Capstone Video 3: Live App Demo | Pierce Appleton
+YouTube (Unlisted): https://youtu.be/x0FE-FkdrUA
+Duration: 6:19
+Source: YouTube auto-generated captions, corrected for names, tickers, finance terms and numbers. Filler words ("uh", "um") removed. Wording otherwise unchanged.
+
+0:02 Hi, my name is Pierce Appleton and I'm presenting to the investment committee.
+0:10 I used Claude Opus 5.5 from Anthropic to help with the code, debugging, tests and drafting some of my documents. And the
+0:19 AI feature in this app uses Purdue GenAI Studio. The analysis and the decision are completely mine. This is education and not investment advice.
+0:33 So this is the system running live at Palantir's October 5 price of $189
+0:43 .40. My DCF values Palantir at $30.12 per share, with a range of
+0:52 $16.66 to $65.91.
+0:57 The implied return is a negative 30.8% return a year,
+1:06 and the system puts 0% of the fund in Palantir. My recommendation is two
+1:12 parts. First, the action: do not initiate a position in Palantir. The stock trades
+1:19 at more than six times my base-case value.
+1:23 Even my high case implies a negative 19% return a year. There's no margin of
+1:31 safety, and Meridian should keep its 60% BIL and 40% VT mix, which passes every
+1:40 mandate check. Second, the system: I recommend approving it for screening only, not for deciding how much to buy.
+1:52 So here's the evidence.
+1:56 The recommended mix earns 6.61% against our 6.5% target.
+2:07 That is a margin of only 0.11 percentage points.
+2:15 If costs rose above 0.11 percentage points a year, or VT's expected return
+2:23 fell by about 0.28 points, we would miss the target. The worst
+2:30 calendar year for this mix was a negative 6.3% return in 2022.
+2:39 So with that in mind, I'm proposing a negative 8% calendar-year loss limit. It
+2:45 is strict on purpose, because the endowment has to keep paying out every quarter. And 2022 was a bad
+2:54 year, but not a crisis. In a 2008-style crisis, this mix would be likely to lose up to 15% to 16%, and the limit is designed to catch that fall.
+3:07 So if I change the price live to $60,
+3:16 we see that the base-case return improves to negative 12.9%,
+3:24 but it is still negative. So Palantir's weight still remains at 0%, and do not initiate still holds. I predicted this
+3:33 before building the system, and all five of my predictions held.
+3:38 So here is the main risk in using this system: the two halves can disagree. If
+3:45 the optimizer used Palantir's past returns, which is about 65% a year, it would put 5% in Palantir.
+3:55 My DCF says 0%. I trust the DCF because those past returns came from a price run-up, not from its cash flows.
+4:06 There's also a gap on when to buy. My valuation rule says Palantir is worth
+4:14 buying below about $24, but the optimizer would not add it until the price fell below about $7.
+4:25 That is why I am only recommending the system for screening.
+4:31 What the system cannot establish: the returns are based on history, not forecasts; the five-year horizon is my
+4:40 judgment; the allocation shifts 25 points depending on the time
+4:47 window; and the prices come from one source, which I have not checked against a second one.
+4:55 My reversal triggers: if Palantir falls below $36.14,
+5:03 I would move it up to a watch. Below $24.09,
+5:08 or it shows much faster long-run growth than my model assumes,
+5:14 it becomes a buy candidate, and I would bring this back to the committee.
+5:21 If new results support long-term growth more than my model assumes, I would rerun the valuation.
+5:31 And if the mix ever loses more than 8% in a calendar year, we stop and review.
+5:40 So my ask of the committee today: one, approve the decision to not buy
+5:48 Palantir. Two, approve this system for screening single-stock ideas, with any
+5:56 real purchase coming back to the committee for a vote. Three, approve a
+6:04 5% single-stock cap and a negative 8% calendar-year loss limit. Thank you, and I appreciate you watching this video.

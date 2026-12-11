@@ -32,7 +32,7 @@ Weights order: BIL / IEF / LQD / VT / PLTR (%).
 
 | Mix | Weights | Expected net return | Volatility | Mandate |
 |---|---|---:|---:|---|
-| Benchmark 40/60 | 0 / 0 / 40 / 60 / 0 | 6.3% | 12.3% | FAIL: Expected net return >= 6.5%; Reserve (BIL + IEF) >= 3%; Worst calendar year >= -15% (proposed limit) |
+| Benchmark 40/60 | 0 / 0 / 40 / 60 / 0 | 6.3% | 12.3% | FAIL: Expected net return >= 6.5%; Reserve (BIL + IEF) >= 3%; Worst calendar year >= -8% (proposed limit) |
 | Constrained min-vol | 60 / 0 / 0 / 40 / 0 | 6.6% | 6.1% | PASS |
 
 Mandate detail for the constrained mix:
@@ -43,7 +43,7 @@ Mandate detail for the constrained mix:
 - PASS: Reserve (BIL + IEF) >= 3% (60%)
 - PASS: PLTR <= 5% single-stock cap (0%)
 - PASS: Liquid within 5 days >= 90% (100% (PLTR 5-day capacity $3,475M))
-- PASS: Worst calendar year >= -15% (proposed limit) (-6.3% in 2022)
+- PASS: Worst calendar year >= -8% (proposed limit) (-6.3% in 2022)
 
 ## 4. Cross-component test: trailing return vs DCF
 
